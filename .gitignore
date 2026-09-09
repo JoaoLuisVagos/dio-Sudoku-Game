@@ -25,5 +25,12 @@ bin/
 ### VS Code ###
 .vscode/
 
+### Node.js ###
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
 ### Mac OS ###
 .DS_Store
