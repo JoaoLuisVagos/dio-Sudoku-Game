@@ -50,16 +50,20 @@ public class Board {
 
 
     public boolean isValidMove(int row, int col, int value) {
+        if (value < 1 || value > 9) {
+            return false;
+        }
+
         // Verifica linha
         for (int j = 0; j < 9; j++) {
-            if (nonNull(getSpace(row, j).getActual()) && getSpace(row, j).getActual() == value) {
+            if (j != col && nonNull(getSpace(row, j).getActual()) && getSpace(row, j).getActual() == value) {
                 return false;
             }
         }
 
         // Verifica coluna
         for (int i = 0; i < 9; i++) {
-            if (nonNull(getSpace(i, col).getActual()) && getSpace(i, col).getActual() == value) {
+            if (i != row && nonNull(getSpace(i, col).getActual()) && getSpace(i, col).getActual() == value) {
                 return false;
             }
         }
@@ -69,7 +73,8 @@ public class Board {
         int startCol = (col / 3) * 3;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                if (nonNull(getSpace(startRow + i, startCol + j).getActual()) &&
+                if ((startRow + i != row || startCol + j != col) &&
+                    nonNull(getSpace(startRow + i, startCol + j).getActual()) &&
                     getSpace(startRow + i, startCol + j).getActual() == value) {
                     return false;
                 }
